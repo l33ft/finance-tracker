@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financetracker.controller.StatisticsController"
+            stylesheets="@../css/styles.css"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- TOP BAR-->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="📊 Statistics" styleClass="app-title-small"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Year:" styleClass="field-label"/>
+            <ComboBox fx:id="yearComboBox" prefWidth="100" styleClass="combo-box-custom"/>
+            <Button fx:id="applyButton" text="Apply" onAction="#handleApply"
+                    styleClass="btn-primary-sm"/>
+            <Button fx:id="backButton" text="← Back to Dashboard"
+                    onAction="#handleBack" styleClass="btn-outline"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox styleClass="main-content" spacing="16">
+
+            <!--Summary row  -->
+            <HBox spacing="16">
+                <VBox styleClass="summary-card income-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Total Income" styleClass="summary-card-label"/>
+                    <Label fx:id="totalIncomeLabel" text="0.00"
+                           styleClass="summary-card-value income-value"/>
+                </VBox>
+                <VBox styleClass="summary-card expense-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Total Expenses" styleClass="summary-card-label"/>
+                    <Label fx:id="totalExpenseLabel" text="0.00"
+                           styleClass="summary-card-value expense-value"/>
+                </VBox>
+                <VBox styleClass="summary-card balance-card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Net Balance" styleClass="summary-card-label"/>
+                    <Label fx:id="balanceLabel" text="0.00" styleClass="summary-card-value"/>
+                </VBox>
+            </HBox>
+
+            <!-- Charts row -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+                <!-- PieChart: expense by category -->
+                <PieChart fx:id="expensePieChart"
+                          title="Expenses by Category"
+                          HBox.hgrow="ALWAYS" labelsVisible="true"
+                          styleClass="chart-panel"/>
+
+                <!-- BarChart: income vs expense per month -->
+                <BarChart fx:id="incomeExpenseBarChart"
+                          HBox.hgrow="ALWAYS"
+                          styleClass="chart-panel">
+                    <xAxis>
+                        <CategoryAxis fx:id="barChartXAxis" label="Month"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="barChartYAxis" label="Amount"/>
+                    </yAxis>
+                </BarChart>
+
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

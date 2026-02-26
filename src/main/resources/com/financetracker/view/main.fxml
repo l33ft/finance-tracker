@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financetracker.controller.MainController"
+            stylesheets="@../css/styles.css"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!--  TOP BAR  -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="💰 Finance Tracker" styleClass="app-title-small"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" styleClass="welcome-label"/>
+            <Button fx:id="statisticsButton" text="📊 Statistics"
+                    onAction="#handleViewStatistics" styleClass="btn-outline"/>
+            <Button fx:id="logoutButton" text="Logout"
+                    onAction="#handleLogout" styleClass="btn-danger-outline"/>
+        </HBox>
+    </top>
+
+    <!--  LEFT – SUMMARY PANEL  -->
+    <left>
+        <VBox styleClass="side-panel" spacing="16" minWidth="200">
+            <Label text="Summary" styleClass="section-title"/>
+
+            <VBox styleClass="summary-card income-card" spacing="4">
+                <Label text="Total Income" styleClass="summary-card-label"/>
+                <Label fx:id="totalIncomeLabel" text="0.00" styleClass="summary-card-value income-value"/>
+            </VBox>
+
+            <VBox styleClass="summary-card expense-card" spacing="4">
+                <Label text="Total Expenses" styleClass="summary-card-label"/>
+                <Label fx:id="totalExpenseLabel" text="0.00" styleClass="summary-card-value expense-value"/>
+            </VBox>
+
+            <VBox styleClass="summary-card balance-card" spacing="4">
+                <Label text="Balance" styleClass="summary-card-label"/>
+                <Label fx:id="balanceLabel" text="0.00" styleClass="summary-card-value"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Action buttons -->
+            <Button fx:id="addButton" text="➕  Add Transaction"
+                    onAction="#handleAddTransaction"
+                    maxWidth="Infinity" styleClass="btn-primary"/>
+            <Button fx:id="editButton" text="✏️  Edit Selected"
+                    onAction="#handleEditTransaction"
+                    maxWidth="Infinity" styleClass="btn-outline"/>
+            <Button fx:id="deleteButton" text="🗑️  Delete Selected"
+                    onAction="#handleDeleteTransaction"
+                    maxWidth="Infinity" styleClass="btn-danger-outline"/>
+        </VBox>
+    </left>
+
+    <!--  CENTER – TABLE + FILTERS -->
+    <center>
+        <VBox styleClass="main-content" spacing="12">
+
+            <!-- Filter row  -->
+            <HBox styleClass="filter-bar" alignment="CENTER_LEFT" spacing="12">
+                <Label text="Filter:" styleClass="field-label"/>
+                <ComboBox fx:id="monthComboBox" prefWidth="130" styleClass="combo-box-custom"/>
+                <ComboBox fx:id="yearComboBox" prefWidth="100" styleClass="combo-box-custom"/>
+                <ComboBox fx:id="categoryComboBox" prefWidth="170" styleClass="combo-box-custom"/>
+                <Button text="Apply" onAction="#handleApplyFilters" styleClass="btn-primary-sm"/>
+                <Button text="Clear" onAction="#handleClearFilters" styleClass="btn-outline-sm"/>
+            </HBox>
+
+            <!-- Transaction table -->
+            <TableView fx:id="transactionTable" VBox.vgrow="ALWAYS"
+                       styleClass="transaction-table">
+
+                <placeholder>
+                    <Label text="No transactions found. Click ➕ Add Transaction to get started."
+                           style="-fx-text-fill: #a0a0b8; -fx-font-size: 13px;"/>
+                </placeholder>
+
+                <columns>
+                    <TableColumn fx:id="dateColumn"        text="Date"        prefWidth="100"/>
+                    <TableColumn fx:id="typeColumn"        text="Type"        prefWidth="80"/>
+                    <TableColumn fx:id="categoryColumn"    text="Category"    prefWidth="160"/>
+                    <TableColumn fx:id="amountColumn"      text="Amount"      prefWidth="100"/>
+                    <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="220"/>
+                    <TableColumn fx:id="visibilityColumn"  text="Visibility"  prefWidth="120"/>
+                    <TableColumn fx:id="ownerColumn"       text="Owner"       prefWidth="100"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

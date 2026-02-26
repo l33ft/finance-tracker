@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.financetracker.controller.TransactionFormController"
+      stylesheets="@../css/styles.css"
+      styleClass="modal-root"
+      spacing="0"
+      prefWidth="460">
+
+    <!--
+        ToggleGroup MUST be defined before it is referenced by the RadioButtons.
+    -->
+    <fx:define>
+        <ToggleGroup fx:id="typeToggleGroup"/>
+    </fx:define>
+
+    <!-- Header -->
+    <VBox styleClass="card-header" spacing="4">
+        <Label fx:id="formTitleLabel" text="Add Transaction" styleClass="modal-title"/>
+    </VBox>
+
+    <!-- Body -->
+    <VBox styleClass="card-body" spacing="16">
+
+        <!-- Transaction type toggle -->
+        <VBox spacing="8">
+            <Label text="Type" styleClass="field-label"/>
+            <HBox spacing="24" alignment="CENTER_LEFT">
+                <RadioButton fx:id="incomeRadio"
+                             text="Income"
+                             toggleGroup="$typeToggleGroup"
+                             styleClass="radio-custom"/>
+                <RadioButton fx:id="expenseRadio"
+                             text="Expense"
+                             toggleGroup="$typeToggleGroup"
+                             styleClass="radio-custom"/>
+            </HBox>
+        </VBox>
+
+        <!-- Category -->
+        <VBox spacing="6">
+            <Label text="Category" styleClass="field-label"/>
+            <ComboBox fx:id="categoryComboBox" maxWidth="Infinity"
+                      styleClass="combo-box-custom"/>
+        </VBox>
+
+        <!-- Amount -->
+        <VBox spacing="6">
+            <Label text="Amount" styleClass="field-label"/>
+            <TextField fx:id="amountField" promptText="e.g. 42.50"
+                       styleClass="text-field-custom"/>
+        </VBox>
+
+        <!-- Date -->
+        <VBox spacing="6">
+            <Label text="Date" styleClass="field-label"/>
+            <DatePicker fx:id="datePicker" maxWidth="Infinity"
+                        styleClass="date-picker-custom"/>
+        </VBox>
+
+        <!-- Description -->
+        <VBox spacing="6">
+            <Label text="Description (optional)" styleClass="field-label"/>
+            <TextArea fx:id="descriptionArea" promptText="Add a note..."
+                      prefRowCount="2" maxHeight="70"
+                      styleClass="text-area-custom"/>
+        </VBox>
+
+        <!-- Visibility -->
+        <VBox spacing="6">
+            <Label text="Visibility" styleClass="field-label"/>
+            <ComboBox fx:id="visibilityComboBox" maxWidth="Infinity"
+                      styleClass="combo-box-custom"/>
+        </VBox>
+
+        <!-- Action buttons -->
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"
+                    styleClass="btn-outline"/>
+            <Button fx:id="saveButton" text="Save Transaction" onAction="#handleSave"
+                    styleClass="btn-primary"/>
+        </HBox>
+
+    </VBox>
+</VBox>

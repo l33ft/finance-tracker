@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.financetracker.controller.LoginController"
+           stylesheets="@../css/styles.css"
+           styleClass="root-pane">
+
+    <VBox alignment="CENTER" spacing="0" maxWidth="420" maxHeight="540"
+          styleClass="card">
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="6" styleClass="card-header">
+            <Label text="💰 Finance Tracker" styleClass="app-title"/>
+            <Label text="Sign in to your account" styleClass="subtitle"/>
+        </VBox>
+
+        <!--  Form -->
+        <VBox spacing="16" styleClass="card-body">
+
+            <VBox spacing="6">
+                <Label text="Username" styleClass="field-label"/>
+                <TextField fx:id="usernameField" promptText="Enter your username"
+                           styleClass="text-field-custom"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password"
+                               styleClass="text-field-custom"/>
+            </VBox>
+
+            <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin"
+                    maxWidth="Infinity" styleClass="btn-primary"/>
+
+            <HBox alignment="CENTER" spacing="4">
+                <Label text="Don't have an account?" styleClass="hint-text"/>
+                <Hyperlink fx:id="registerLink" text="Create one"
+                           onAction="#handleGoToRegister" styleClass="link"/>
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+</StackPane>
